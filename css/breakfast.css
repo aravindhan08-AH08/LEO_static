@@ -1,0 +1,97 @@
+/* General Resets */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: sans-serif; }
+
+/* Header & Footer Colors (Orange) */
+header, footer {
+    background-color: #f78d4a; /* Image matching orange */
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+header h1 { font-size: 2rem; letter-spacing: 2px; }
+.auth-links a, .footer-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+    font-size: 0.9rem;
+}
+
+/* Layout */
+.main-container {
+    display: flex;
+    min-height: 80vh;
+}
+
+/* Sidebar (Light Blue) */
+.sidebar {
+    width: 250px;
+    background-color: #a4e4f5; /* Image matching blue */
+    border-right: 1.5px solid #000;
+}
+
+.sidebar h3 {
+    padding: 20px 10px;
+    text-align: center;
+    font-size: 1rem;
+    border-bottom: 1.5px solid #000;
+}
+
+.sidebar ul { list-style: none; }
+
+.sidebar ul li {
+    border-bottom: 1.5px solid #000;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 15px;
+    text-decoration: none;
+    color: black;
+    text-align: center;
+    font-weight: 500;
+}
+
+.sidebar ul li a:hover, .active {
+    background-color: rgba(0,0,0,0.1);
+}
+
+/* Content Area */
+.content {
+    flex: 1;
+    padding: 40px;
+    text-align: center;
+}
+
+.welcome-title {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    font-weight: 900;
+}
+
+.image-placeholder img {
+    width: 80%;
+    max-width: 600px;
+    border-radius: 4px;
+}
+
+/* Menu Grid for Category Pages */
+.menu-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.dish-card {
+    border: 1px solid #ddd;
+    padding: 10px;
+    width: 200px;
+}
+
+.dish-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}

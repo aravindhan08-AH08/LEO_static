@@ -1,0 +1,111 @@
+/* General Resets */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+/* 1. Body-ku Flex property kuduthu full screen height set pandrom */
+body { 
+    font-family: sans-serif; 
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Browser height-ai full-ah edukkum */
+}
+
+/* Header & Footer Colors (Orange) */
+header, footer {
+    background-color: #f78d4a; 
+    color: white;
+    text-align: center;
+    padding: 15px;
+    width: 100%; /* Full width confirm pandrom */
+}
+
+header h1 { font-size: 2rem; letter-spacing: 2px; }
+.auth-links a, .footer-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+    font-size: 0.9rem;
+}
+
+/* 2. Main Container - Idhu thaan Sidebar-ai stretch pannum */
+.main-container {
+    display: flex;
+    flex: 1; /* Header and Footer naduvula irukura full space-aiyum fill pannum */
+}
+
+/* Sidebar (Light Blue) */
+.sidebar {
+    width: 250px;
+    background-color: #a4e4f5; 
+    border-right: 1.5px solid #000;
+    /* No need for min-height here, flex:1 will handle it */
+}
+
+.sidebar h3 {
+    padding: 20px 10px;
+    text-align: center;
+    font-size: 1rem;
+    border-bottom: 1.5px solid #000;
+}
+
+.sidebar ul { list-style: none; }
+
+.sidebar ul li {
+    border-bottom: 1.5px solid #000;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 15px;
+    text-decoration: none;
+    color: black;
+    text-align: center;
+    font-weight: 500;
+}
+
+.sidebar ul li a:hover, .active {
+    background-color: rgba(0,0,0,0.1);
+}
+
+/* Content Area */
+.content {
+    flex: 1;
+    padding: 40px;
+    text-align: center;
+}
+
+.welcome-title {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    font-weight: 900;
+}
+
+.image-placeholder img {
+    width: 80%;
+    max-width: 600px;
+    border-radius: 4px;
+}
+
+/* Menu Grid for Category Pages */
+.menu-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.dish-card {
+    border: 1px solid #ddd;
+    padding: 10px;
+    width: 200px;
+    background: white; /* Content area vellaiya irukka */
+}
+
+.dish-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
