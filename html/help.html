@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ta">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEO Restaurant - Help & Support</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .help-container {
+            max-width: 800px;
+            margin: 2rem 0;
+        }
+
+        .faq-section {
+            margin-bottom: 3rem;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease-out;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            max-height: 200px;
+        }
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .support-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            border-bottom: 4px solid #eee;
+            transition: var(--transition);
+        }
+
+        .support-card:hover {
+            border-bottom-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .support-card h4 {
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .support-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .support-btn {
+            display: inline-block;
+            padding: 0.6rem 1.5rem;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .support-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <a href="../index.html" style="color: inherit; text-decoration: none;">
+                <h1>LEO Restaurant</h1>
+            </a>
+        </div>
+        <div class="auth-links">
+            <a href="#">Login</a>
+            <a href="#">Sign up</a>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <h3>Navigation</h3>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="breakfast.html">Breakfast</a></li>
+                <li><a href="lunch.html">Lunch</a></li>
+                <li><a href="dinner.html">Dinner</a></li>
+                <li><a href="juice.html">Juice</a></li>
+                <li><a href="snacks.html">Snacks</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <h2 class="welcome-title">Help & Support</h2>
+            <p style="margin-bottom: 3rem; color: var(--text-muted);">How can we assist you today? Browse our FAQs or
+                contact our support team.</p>
+
+            <div class="help-container">
+                <div class="faq-section">
+                    <h3 style="margin-bottom: 1.5rem;">Frequently Asked Questions</h3>
+
+                    <div class="faq-item">
+                        <div class="faq-question">How do I place an order?</div>
+                        <div class="faq-answer">
+                            You can place an order by selecting items from our Breakfast, Lunch, Dinner, Juice, or
+                            Snacks menus and clicking the 'Order Now' button on each item.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">What are your delivery hours?</div>
+                        <div class="faq-answer">
+                            Our delivery service is available from 7:00 AM to 10:30 PM, seven days a week.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">Do you offer table reservations?</div>
+                        <div class="faq-answer">
+                            Yes, we recommend booking a table in advance through our 'Contact Us' page or by calling our
+                            restaurant directly at +91 98765 43210.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">What payment methods do you accept?</div>
+                        <div class="faq-answer">
+                            We accept all major credit/debit cards, UPI payments (GPay, PhonePe), and cash on delivery
+                            or at the restaurant.
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom: 1.5rem;">Still need help?</h3>
+                <div class="support-grid">
+                    <div class="support-card">
+                        <h4>Contact Support</h4>
+                        <p>Our team is available to help you with any issues.</p>
+                        <a href="contact.html" class="support-btn">Message Us</a>
+                    </div>
+                    <div class="support-card">
+                        <h4>Call Hotline</h4>
+                        <p>Available for urgent queries and order updates.</p>
+                        <a href="tel:+919876543210" class="support-btn">Call Now</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-links">
+            <a href="contact.html">Contact Us</a>
+            <a href="help.html">Help & Support</a>
+        </div>
+        <p>© LEO RESTAURANT 2025 | Follow us on Facebook | Instagram</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.querySelector('.faq-question').addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+
+                // Close all other items
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+
+                // Toggle current item
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,22 +1,29 @@
 <!DOCTYPE html>
 <html lang="ta">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LEO Restaurant - Lunch Menu</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
+
 <body>
     <header>
-        <h1>LEO RESTAURANT</h1>
+        <div class="logo">
+            <a href="../index.html" style="color: inherit; text-decoration: none;">
+                <h1>LEO Restaurant</h1>
+            </a>
+        </div>
         <div class="auth-links">
-            <a href="#">login</a> <a href="#">Sign up</a>
+            <a href="#">Login</a>
+            <a href="#">Sign up</a>
         </div>
     </header>
 
     <div class="main-container">
-        <nav class="sidebar">
-            <h3>LEO Restaurant Category's</h3>
+        <aside class="sidebar">
+            <h3>Menu Categories</h3>
             <ul>
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="breakfast.html">Breakfast</a></li>
@@ -25,95 +32,123 @@
                 <li><a href="juice.html">Juice</a></li>
                 <li><a href="snacks.html">Snacks</a></li>
             </ul>
-        </nav>
+        </aside>
 
         <main class="content">
-            <h2 class="welcome-title">LUNCH MENU</h2>
+            <h2 class="welcome-title">Lunch Menu</h2>
 
-            <div class="menu-category-section">
-                <h3 class="category-heading veg-label">🟢 Pure Veg</h3>
+            <section style="margin-bottom: 4rem;">
+                <h3 style="margin-bottom: 2rem; color: var(--veg); font-weight: 700;">🟢 Pure Veg</h3>
                 <div class="menu-grid">
                     <div class="dish-card">
                         <img src="../assets/veg-meals.jpg" alt="Veg Meals">
-                        <h4>Full Meals</h4>
-                        <p>Price: ₹100</p>
+                        <div class="dish-card-body">
+                            <h4>Full Meals</h4>
+                            <p style="color: var(--primary); font-weight: 600;">₹100</p>
+                        </div>
                     </div>
                     <div class="dish-card">
                         <img src="../assets/sambar-rice.jpg" alt="Sambar Rice">
-                        <h4>Sambar Rice</h4>
-                        <p>Price: ₹40</p>
+                        <div class="dish-card-body">
+                            <h4>Sambar Rice</h4>
+                            <p style="color: var(--primary); font-weight: 600;">₹40</p>
+                        </div>
                     </div>
                     <div class="dish-card">
                         <img src="../assets/veg-biryani-instant-pot.jpg" alt="Veg Biryani">
-                        <h4>Veg Biryani</h4>
-                        <p>Price: ₹40</p>
+                        <div class="dish-card-body">
+                            <h4>Veg Biryani</h4>
+                            <p style="color: var(--primary); font-weight: 600;">₹40</p>
+                        </div>
                     </div>
                     <div class="dish-card">
-                        <img src="../assets/Curd-rice.jpeg" alt="Veg Biryani">
-                        <h4>Curd Rice</h4>
-                        <p>Price: ₹40</p>
+                        <img src="../assets/Curd-rice.jpeg" alt="Curd Rice">
+                        <div class="dish-card-body">
+                            <h4>Curd Rice</h4>
+                            <p style="color: var(--primary); font-weight: 600;">₹40</p>
+                        </div>
                     </div>
                     <div class="dish-card">
-                        <img src="../assets/parotta.jpg" alt="Veg Biryani">
-                        <h4>Parotta</h4>
-                        <p>Price: ₹20</p>
+                        <img src="../assets/parotta.jpg" alt="Parotta">
+                        <div class="dish-card-body">
+                            <h4>Parotta</h4>
+                            <p style="color: var(--primary); font-weight: 600;">₹20</p>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </section>
 
-            <div class="menu-category-section">
-                <h3 class="category-heading nonveg-label">🔴 Non-Veg</h3>
+            <section>
+                <h3 style="margin-bottom: 2rem; color: var(--non-veg); font-weight: 700;">🔴 Non-Veg</h3>
                 <div class="menu-grid">
                     <div class="dish-card">
                         <img src="../assets/chicken-hyderabadi-biryani-01.jpg" alt="Chicken Biryani">
-                        <h4>Chicken Biryani</h4>
-                        <p>Price: ₹150</p>
+                        <div class="dish-card-body">
+                            <h4>Chicken Biryani</h4>
+                            <p style="color: var(--primary); font-weight: 600;">₹150</p>
+                        </div>
                     </div>
                     <div class="dish-card">
                         <img src="../assets/mutton-briyani.jpg" alt="Mutton Biryani">
-                        <h4>Mutton Biryani</h4>
-                        <p>Price: ₹250</p>
+                        <div class="dish-card-body">
+                            <h4>Mutton Biryani</h4>
+                            <p style="color: var(--primary); font-weight: 600;">₹250</p>
+                        </div>
                     </div>
                     <div class="dish-card">
-                        <img src="../assets/non-veg-meals.jpg" alt="Fish Meals">
-                        <h4>Non veg Meals</h4>
-                        <p>Price: ₹150</p>
+                        <img src="../assets/non-veg-meals.jpg" alt="Non veg Meals">
+                        <div class="dish-card-body">
+                            <h4>Non veg Meals</h4>
+                            <p style="color: var(--primary); font-weight: 600;">₹150</p>
+                        </div>
                     </div>
                     <div class="dish-card">
-                        <img src="../assets/fish-fry.jpg" alt="Fish Meals">
-                        <h4>Fish Fry</h4>
-                        <p>Price: ₹80</p>
+                        <img src="../assets/fish-fry.jpg" alt="Fish Fry">
+                        <div class="dish-card-body">
+                            <h4>Fish Fry</h4>
+                            <p style="color: var(--primary); font-weight: 600;">₹80</p>
+                        </div>
                     </div>
                     <div class="dish-card">
-                        <img src="../assets/prawn-fry.jpg" alt="Fish Meals">
-                        <h4>Prawn Fry</h4>
-                        <p>Price: ₹100</p>
+                        <img src="../assets/prawn-fry.jpg" alt="Prawn Fry">
+                        <div class="dish-card-body">
+                            <h4>Prawn Fry</h4>
+                            <p style="color: var(--primary); font-weight: 600;">₹100</p>
+                        </div>
                     </div>
                     <div class="dish-card">
-                        <img src="../assets/Prawns-Masala-min.jpg" alt="Fish Meals">
-                        <h4>Prawn Masala</h4>
-                        <p>Price: ₹150</p>
+                        <img src="../assets/Prawns-Masala-min.jpg" alt="Prawn Masala">
+                        <div class="dish-card-body">
+                            <h4>Prawn Masala</h4>
+                            <p style="color: var(--primary); font-weight: 600;">₹150</p>
+                        </div>
                     </div>
                     <div class="dish-card">
-                        <img src="../assets/chicken65-free.jpg" alt="Fish Meals">
-                        <h4>Chicken 65</h4>
-                        <p>Price: ₹100</p>
+                        <img src="../assets/chicken65-free.jpg" alt="Chicken 65">
+                        <div class="dish-card-body">
+                            <h4>Chicken 65</h4>
+                            <p style="color: var(--primary); font-weight: 600;">₹100</p>
+                        </div>
                     </div>
                     <div class="dish-card">
-                        <img src="../assets/MuttonSukka5.webp" alt="Pepper Chicken">
-                        <h4>Mutton Chukka</h4>
-                        <p>Price: ₹200</p>
+                        <img src="../assets/MuttonSukka5.webp" alt="Mutton Chukka">
+                        <div class="dish-card-body">
+                            <h4>Mutton Chukka</h4>
+                            <p style="color: var(--primary); font-weight: 600;">₹200</p>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </section>
         </main>
     </div>
 
     <footer>
         <div class="footer-links">
-            <a href="#">Contact Us</a> <a href="#">Help & Support</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="help.html">Help & Support</a>
         </div>
         <p>© LEO RESTAURANT 2025 | Follow us on Facebook | Instagram</p>
     </footer>
 </body>
+
 </html>

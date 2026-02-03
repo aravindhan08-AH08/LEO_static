@@ -1,22 +1,27 @@
 <!DOCTYPE html>
 <html lang="ta">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LEO Restaurant - Home</title>
-    <link rel="stylesheet" href="./css/welcome.css">
+    <title>LEO Restaurant - Premium Dining Experience</title>
+    <link rel="stylesheet" href="./css/style.css">
 </head>
+
 <body>
     <header>
-        <h1>LEO RESTAURANT</h1>
+        <div class="logo">
+            <h1>LEO Restaurant</h1>
+        </div>
         <div class="auth-links">
-            <a href="#">login</a> <a href="#">Sign up</a>
+            <a href="#">Login</a>
+            <a href="#">Sign up</a>
         </div>
     </header>
 
     <div class="main-container">
-        <nav class="sidebar">
-            <h3>LEO Restaurant Category's</h3>
+        <aside class="sidebar">
+            <h3>Menu Categories</h3>
             <ul>
                 <li><a href="./html/breakfast.html">Breakfast</a></li>
                 <li><a href="./html/lunch.html">Lunch</a></li>
@@ -24,21 +29,53 @@
                 <li><a href="./html/juice.html">Juice</a></li>
                 <li><a href="./html/snacks.html">Snacks</a></li>
             </ul>
-        </nav>
+        </aside>
 
         <main class="content">
-            <h2 class="welcome-title">WELCOME</h2>
+            <h2 class="welcome-title">Welcome to LEO</h2>
+            <p style="margin-bottom: 2rem; color: var(--text-muted); font-size: 1.1rem;">Experience the finest flavors
+                crafted with passion and served with love.</p>
+
             <div class="image-placeholder">
-                <img src="./assets/leo-restaurant.avif" alt="Restaurant Interior">
+                <img src="./assets/leo-restaurant.avif" alt="LEO Restaurant Interior">
             </div>
+
+            <section style="margin-top: 4rem;">
+                <h3 style="margin-bottom: 2rem; font-weight: 700;">Our Specialties</h3>
+                <div class="menu-grid">
+                    <div class="dish-card">
+                        <span class="dish-tag">Bestseller</span>
+                        <img src="./assets/breakfast-special.jpg" alt="Breakfast Special"
+                            onerror="this.src='https://images.unsplash.com/photo-1484723088339-fe2a7a8f1d82?auto=format&fit=crop&q=80&w=400'">
+                        <div class="dish-card-body">
+                            <h4>South Indian Feast</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-muted);">A perfect start to your day with
+                                authentic spices.</p>
+                        </div>
+                    </div>
+                    <div class="dish-card">
+                        <span class="dish-tag">Trending</span>
+                        <img src="./assets/lunch-special.jpg" alt="Lunch Special"
+                            onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400'">
+                        <div class="dish-card-body">
+                            <h4>LEO Thali</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-muted);">A grand assortment of traditional
+                                favorites.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </main>
     </div>
 
     <footer>
         <div class="footer-links">
-            <a href="#">Contact Us</a> <a href="#">Help & Support</a>
+            <a href="./html/contact.html">Contact Us</a>
+            <a href="./html/help.html">Help & Support</a>
+            <a href="#">Privacy Policy</a>
         </div>
         <p>© LEO RESTAURANT 2025 | Follow us on Facebook | Instagram</p>
     </footer>
 </body>
+
 </html>
