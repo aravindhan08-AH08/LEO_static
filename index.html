@@ -4,24 +4,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LEO Restaurant - Premium Dining Experience</title>
+    <title>LEO Restaurant - Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="./css/style.css">
 </head>
 
 <body>
     <header>
-        <div class="logo">
-            <h1>LEO Restaurant</h1>
-        </div>
-        <div class="auth-links">
-            <a href="#">Login</a>
-            <a href="#">Sign up</a>
+        <div class="header-content">
+            <h1 class="logo">LEO <span>RESTAURANT</span></h1>
+            <div class="auth-links">
+                <a href="#" class="btn-text">Login</a>
+                <a href="#" class="btn-primary">Sign up</a>
+            </div>
         </div>
     </header>
 
     <div class="main-container">
-        <aside class="sidebar">
-            <h3>Menu Categories</h3>
+        <nav class="sidebar">
+            <h3>LEO Restaurant Category's</h3>
             <ul>
                 <li><a href="./html/breakfast.html">Breakfast</a></li>
                 <li><a href="./html/lunch.html">Lunch</a></li>
@@ -29,50 +34,21 @@
                 <li><a href="./html/juice.html">Juice</a></li>
                 <li><a href="./html/snacks.html">Snacks</a></li>
             </ul>
-        </aside>
+        </nav>
 
         <main class="content">
-            <h2 class="welcome-title">Welcome to LEO</h2>
-            <p style="margin-bottom: 2rem; color: var(--text-muted); font-size: 1.1rem;">Experience the finest flavors
-                crafted with passion and served with love.</p>
-
+            <h2 class="welcome-title">Exceptional Dining Experience</h2>
+            <p class="welcome-subtitle">Welcome to LEO Restaurant, where traditional flavors meet modern elegance.
+                Explore our curated categories and savor the finest dishes prepared with passion and precision.</p>
             <div class="image-placeholder">
-                <img src="./assets/leo-restaurant.avif" alt="LEO Restaurant Interior">
+                <img src="./assets/leo-restaurant.avif" alt="Leo Restaurant Ambiance">
             </div>
-
-            <section style="margin-top: 4rem;">
-                <h3 style="margin-bottom: 2rem; font-weight: 700;">Our Specialties</h3>
-                <div class="menu-grid">
-                    <div class="dish-card">
-                        <span class="dish-tag">Bestseller</span>
-                        <img src="./assets/breakfast-special.jpg" alt="Breakfast Special"
-                            onerror="this.src='https://images.unsplash.com/photo-1484723088339-fe2a7a8f1d82?auto=format&fit=crop&q=80&w=400'">
-                        <div class="dish-card-body">
-                            <h4>South Indian Feast</h4>
-                            <p style="font-size: 0.9rem; color: var(--text-muted);">A perfect start to your day with
-                                authentic spices.</p>
-                        </div>
-                    </div>
-                    <div class="dish-card">
-                        <span class="dish-tag">Trending</span>
-                        <img src="./assets/lunch-special.jpg" alt="Lunch Special"
-                            onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=400'">
-                        <div class="dish-card-body">
-                            <h4>LEO Thali</h4>
-                            <p style="font-size: 0.9rem; color: var(--text-muted);">A grand assortment of traditional
-                                favorites.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
         </main>
     </div>
 
     <footer>
         <div class="footer-links">
-            <a href="./html/contact.html">Contact Us</a>
-            <a href="./html/help.html">Help & Support</a>
-            <a href="#">Privacy Policy</a>
+            <a href="#">Contact Us</a> <a href="#">Help & Support</a>
         </div>
         <p>© LEO RESTAURANT 2025 | Follow us on Facebook | Instagram</p>
     </footer>
