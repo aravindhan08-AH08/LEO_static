@@ -213,6 +213,32 @@ header h1 {
   border: 3px solid var(--orange-light);
 }
 
+/* ---- FEATURE CHIPS below image ---- */
+.welcome-chips {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem auto 0;
+  width: 85%;
+  max-width: 700px;
+}
+
+/* Each chip: icon + text */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--white);
+  border: 1.5px solid rgba(247, 141, 74, 0.3);
+  border-radius: 2rem;
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--orange-dark);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
 /* ================================================
    MENU GRID
    Responsive grid of dish cards
