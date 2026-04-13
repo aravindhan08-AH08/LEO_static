@@ -1,111 +1,263 @@
-/* General Resets */
-* { 
-    margin: 0; 
-    padding: 0; 
-    box-sizing: border-box; 
+/* ================================================
+   LEO RESTAURANT — WELCOME PAGE CSS
+   Home page specific styles (index.html)
+   Imports base styles then adds welcome hero section
+================================================ */
+
+/* ---- GLOBAL RESET ---- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-/* 1. Body-ku Flex property kuduthu full screen height set pandrom */
-body { 
-    font-family: sans-serif; 
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh; /* Browser height-ai full-ah edukkum */
+/* ---- COLOR VARIABLES ---- */
+:root {
+  --orange:       #f78d4a;
+  --orange-dark:  #e07030;
+  --orange-light: #fff3ea;
+  --blue:         #4dc9e6;
+  --blue-dark:    #29b5d4;
+  --dark:         #1a1a2e;
+  --white:        #ffffff;
+  --card-shadow:  0 4px 20px rgba(0,0,0,0.10);
 }
 
-/* Header & Footer Colors (Orange) */
-header, footer {
-    background-color: #f78d4a; 
-    color: white;
-    text-align: center;
-    padding: 15px;
-    width: 100%; /* Full width confirm pandrom */
+html { scroll-behavior: smooth; }
+
+/* Body flex so footer stays at bottom */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #fafafa;
+  color: var(--dark);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
-header h1 { font-size: 2rem; letter-spacing: 2px; }
-.auth-links a, .footer-links a {
-    color: white;
-    text-decoration: none;
-    margin: 0 10px;
-    font-size: 0.9rem;
+/* ---- HEADER ---- */
+header {
+  background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+  color: var(--white);
+  text-align: center;
+  padding: 1.2rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 15px rgba(247, 141, 74, 0.35);
 }
 
-/* 2. Main Container - Idhu thaan Sidebar-ai stretch pannum */
+header h1 {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+/* Login / Signup links */
+.auth-links {
+  margin-top: 0.4rem;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.auth-links a {
+  color: rgba(255,255,255,0.9);
+  text-decoration: none;
+  font-size: 0.88rem;
+  padding: 0.25rem 0.9rem;
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 2rem;
+  transition: all 0.2s;
+}
+
+.auth-links a:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* ---- MAIN LAYOUT ---- */
 .main-container {
-    display: flex;
-    flex: 1; /* Header and Footer naduvula irukura full space-aiyum fill pannum */
+  display: flex;
+  flex: 1;
 }
 
-/* Sidebar (Light Blue) */
+/* ---- SIDEBAR ---- */
 .sidebar {
-    width: 250px;
-    background-color: #a4e4f5; 
-    border-right: 1.5px solid #000;
-    /* No need for min-height here, flex:1 will handle it */
+  width: 240px;
+  background: var(--blue);
+  border-right: 2px solid rgba(0,0,0,0.1);
+  flex-shrink: 0;
 }
 
 .sidebar h3 {
-    padding: 20px 10px;
-    text-align: center;
-    font-size: 1rem;
-    border-bottom: 1.5px solid #000;
+  padding: 1.2rem 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--dark);
+  border-bottom: 2px solid rgba(0,0,0,0.15);
+  background: var(--blue-dark);
 }
 
 .sidebar ul { list-style: none; }
 
 .sidebar ul li {
-    border-bottom: 1.5px solid #000;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
 }
 
 .sidebar ul li a {
-    display: block;
-    padding: 15px;
-    text-decoration: none;
-    color: black;
-    text-align: center;
-    font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s;
 }
 
-.sidebar ul li a:hover, .active {
-    background-color: rgba(0,0,0,0.1);
+.sidebar ul li a:hover {
+  background: rgba(0,0,0,0.1);
+  padding-left: 1.5rem;
 }
 
-/* Content Area */
+.sidebar ul li a.active {
+  background: rgba(247,141,74,0.25);
+  border-left: 4px solid var(--orange);
+  color: var(--orange-dark);
+  font-weight: 700;
+}
+
+/* ---- WELCOME CONTENT AREA ---- */
 .content {
-    flex: 1;
-    padding: 40px;
-    text-align: center;
+  flex: 1;
+  padding: 2.5rem 2rem;
+  text-align: center;
 }
 
+/* "WELCOME" title */
 .welcome-title {
-    font-size: 2.5rem;
-    margin-bottom: 30px;
-    font-weight: 900;
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--dark);
+  letter-spacing: 3px;
+  margin-bottom: 0.5rem;
 }
 
+/* Decorative underline below WELCOME */
+.welcome-title::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--orange), transparent);
+  margin: 0.6rem auto 1.5rem;
+  border-radius: 4px;
+}
+
+/* Welcome tagline text below the title */
+.welcome-tagline {
+  font-size: 1.05rem;
+  color: #666;
+  margin-bottom: 2rem;
+  font-style: italic;
+}
+
+/* Restaurant hero image wrapper */
+.image-placeholder {
+  position: relative;
+  display: inline-block;
+}
+
+/* Restaurant interior image */
 .image-placeholder img {
-    width: 80%;
-    max-width: 600px;
-    border-radius: 4px;
+  width: 85%;
+  max-width: 720px;
+  border-radius: 16px;
+  box-shadow: 0 8px 40px rgba(247, 141, 74, 0.2);
+  border: 3px solid var(--orange-light);
+  display: block;
+  margin: 0 auto;
 }
 
-/* Menu Grid for Category Pages */
-.menu-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    justify-content: center;
+/* ---- FEATURE CHIPS below image ----
+   Small info chips showing restaurant highlights
+*/
+.welcome-chips {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
 }
 
-.dish-card {
-    border: 1px solid #ddd;
-    padding: 10px;
-    width: 200px;
-    background: white; /* Content area vellaiya irukka */
+/* Each chip: icon + text */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--white);
+  border: 1.5px solid rgba(247,141,74,0.3);
+  border-radius: 2rem;
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--orange-dark);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 }
 
-.dish-card img {
+/* ---- FOOTER ---- */
+footer {
+  background: linear-gradient(135deg, var(--orange-dark), var(--orange));
+  color: var(--white);
+  text-align: center;
+  padding: 1.2rem 2rem;
+  margin-top: auto;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+  color: rgba(255,255,255,0.9);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+footer p {
+  font-size: 0.82rem;
+  opacity: 0.85;
+}
+
+/* ---- MOBILE RESPONSIVE ---- */
+@media (max-width: 768px) {
+  .main-container { flex-direction: column; }
+  .sidebar {
     width: 100%;
-    height: 150px;
-    object-fit: cover;
+    border-right: none;
+    border-bottom: 2px solid rgba(0,0,0,0.1);
+  }
+  .sidebar ul {
+    display: flex;
+    overflow-x: auto;
+  }
+  .sidebar ul li {
+    border-bottom: none;
+    border-right: 1px solid rgba(0,0,0,0.1);
+    flex-shrink: 0;
+  }
+  .sidebar ul li a { padding: 0.75rem 1rem; font-size: 0.85rem; }
+  header h1 { font-size: 1.6rem; }
+  .welcome-title { font-size: 1.6rem; }
+  .image-placeholder img { width: 100%; }
 }

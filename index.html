@@ -1,57 +1,81 @@
 <!DOCTYPE html>
-<html lang="ta">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LEO Restaurant - Home</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="./css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEO Restaurant - Home</title>
+
+  <!-- Welcome page specific CSS (orange+blue theme) -->
+  <link rel="stylesheet" href="./css/style.css" />
 </head>
-
 <body>
-    <header>
-        <div class="header-content">
-            <h1 class="logo">LEO <span>RESTAURANT</span></h1>
-            <div class="auth-links">
-                <a href="#" class="btn-text">Login</a>
-                <a href="#" class="btn-primary">Sign up</a>
-            </div>
-        </div>
-    </header>
 
-    <div class="main-container">
-        <nav class="sidebar">
-            <h3>LEO Restaurant Category's</h3>
-            <ul>
-                <li><a href="./html/breakfast.html">Breakfast</a></li>
-                <li><a href="./html/lunch.html">Lunch</a></li>
-                <li><a href="./html/dinner.html">Dinner</a></li>
-                <li><a href="./html/juice.html">Juice</a></li>
-                <li><a href="./html/snacks.html">Snacks</a></li>
-            </ul>
-        </nav>
-
-        <main class="content">
-            <h2 class="welcome-title">Exceptional Dining Experience</h2>
-            <p class="welcome-subtitle">Welcome to LEO Restaurant, where traditional flavors meet modern elegance.
-                Explore our curated categories and savor the finest dishes prepared with passion and precision.</p>
-            <div class="image-placeholder">
-                <img src="./assets/leo-restaurant.avif" alt="Leo Restaurant Ambiance">
-            </div>
-        </main>
+  <!-- =============================================
+       HEADER
+       Restaurant name + login/signup links
+  ============================================= -->
+  <header>
+    <h1>🍽️ LEO RESTAURANT</h1>
+    <div class="auth-links">
+      <a href="#">Login</a>
+      <a href="#">Sign Up</a>
     </div>
+  </header>
 
-    <footer>
-        <div class="footer-links">
-            <a href="./html/contact.html">Contact Us</a> <a href="./html/help.html">Help & Support</a>
-        </div>
-        <p>© LEO RESTAURANT 2025 | Follow us on Facebook | Instagram</p>
-    </footer>
+  <!-- =============================================
+       MAIN LAYOUT
+       Sidebar (left) + Content (right)
+  ============================================= -->
+  <div class="main-container">
+
+    <!-- Sidebar: Category navigation links -->
+    <nav class="sidebar">
+      <h3>LEO Restaurant Categories</h3>
+      <ul>
+        <li><a href="#" class="active">🏠 Home</a></li>
+        <li><a href="./html/breakfast.html">🌅 Breakfast</a></li>
+        <li><a href="./html/lunch.html">☀️ Lunch</a></li>
+        <li><a href="./html/dinner.html">🌙 Dinner</a></li>
+        <li><a href="./html/juice.html">🥤 Juice</a></li>
+        <li><a href="./html/snacks.html">🍿 Snacks</a></li>
+      </ul>
+    </nav>
+
+    <!-- Main content: welcome message + restaurant photo -->
+    <main class="content">
+
+      <!-- Page title -->
+      <h2 class="welcome-title">WELCOME TO LEO RESTAURANT</h2>
+      <p class="welcome-tagline">"Good Food, Good Mood — Served Fresh Every Day"</p>
+
+      <!-- Restaurant interior photo -->
+      <div class="image-placeholder">
+        <img src="./assets/leo-restaurant.avif" alt="LEO Restaurant Interior" />
+      </div>
+
+      <!-- Small info chips below the photo showing restaurant highlights -->
+      <div class="welcome-chips">
+        <span class="chip">🍳 Fresh Breakfast</span>
+        <span class="chip">🍛 Full Meals</span>
+        <span class="chip">🥩 Non-Veg Special</span>
+        <span class="chip">🥤 Fresh Juices</span>
+        <span class="chip">🍿 Evening Snacks</span>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- =============================================
+       FOOTER
+       Contact links + copyright
+  ============================================= -->
+  <footer>
+    <div class="footer-links">
+      <a href="./html/contact.html">Contact Us</a>
+      <a href="./html/help.html">Help & Support</a>
+    </div>
+    <p>© LEO RESTAURANT 2025 | Follow us on Facebook | Instagram</p>
+  </footer>
+
 </body>
-
 </html>

@@ -1,291 +1,398 @@
-/* Design System */
-:root {
-    --bg-dark: #2d0b0b;
-    /* Deep Burgundy */
-    --bg-card: #3d1a1a;
-    /* Richer Burgundy */
-    --primary: #f5e6d3;
-    /* Vanilla Cream */
-    --primary-light: #ffffff;
-    /* Pure White */
-    --text-main: #ffffff;
-    /* Contrast White */
-    --text-muted: #d1c4b4;
-    /* Muted Cream */
-    --accent: #3d1a1a;
-    --glass-bg: rgba(61, 26, 26, 0.7);
-    --glass-border: rgba(245, 230, 211, 0.1);
-    --font-heading: 'Playfair Display', serif;
-    --font-body: 'Inter', sans-serif;
-    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
+/* ================================================
+   LEO RESTAURANT — SHARED STYLESHEET
+   Same orange + blue color theme, upgraded UI
+   Used by: breakfast, lunch, dinner, juice, snacks pages
+================================================ */
 
-/* Base Styles */
+/* ---- GLOBAL RESET ----
+   Remove default margin/padding from all elements
+*/
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
+/* ---- CSS VARIABLES ----
+   All colors defined here — change once, applies everywhere
+   Kept original orange + blue but made them richer
+*/
+:root {
+  --orange:       #f78d4a;   /* Main header/footer orange — matches original */
+  --orange-dark:  #e07030;   /* Darker orange for hover states */
+  --orange-light: #fff3ea;   /* Very light orange for backgrounds */
+  --blue:         #4dc9e6;   /* Sidebar blue — matches original */
+  --blue-dark:    #29b5d4;   /* Darker blue for hover */
+  --blue-light:   #e8f8fc;   /* Light blue tint */
+  --dark:         #1a1a2e;   /* Dark text color */
+  --text:         #333;      /* Body text */
+  --text-muted:   #777;      /* Muted/secondary text */
+  --white:        #ffffff;
+  --card-shadow:  0 4px 20px rgba(0,0,0,0.10);
+  --veg-green:    #2e7d32;
+  --nonveg-red:   #c62828;
+}
+
+/* ---- SMOOTH SCROLL ----
+   Makes clicking nav links scroll smoothly instead of jumping
+*/
+html {
+  scroll-behavior: smooth;
+}
+
+/* ---- BODY ----
+   Flex column so footer always sticks to bottom
+*/
 body {
-    background-color: var(--bg-dark);
-    color: var(--text-main);
-    font-family: var(--font-body);
-    line-height: 1.6;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #fafafa;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Full screen height always */
 }
 
-/* Typography */
-h1,
-h2,
-h3,
-h4,
-.logo {
-    font-family: var(--font-heading);
-}
-
-/* Header */
+/* ================================================
+   HEADER
+   Orange background, restaurant name centered
+================================================ */
 header {
-    background: var(--glass-bg);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--glass-border);
-    padding: 1.5rem 5%;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
+  background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+  color: var(--white);
+  text-align: center;
+  padding: 1.2rem 2rem;
+  position: sticky; /* Sticks at top when scrolling */
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 15px rgba(247, 141, 74, 0.35);
 }
 
-.header-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 1400px;
-    margin: 0 auto;
+/* Restaurant name in header */
+header h1 {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-transform: uppercase;
 }
 
-.logo {
-    font-size: 2rem;
-    font-weight: 700;
-    letter-spacing: 3px;
-    color: var(--primary);
-}
-
-.logo span {
-    color: var(--text-main);
-    font-weight: 300;
-}
-
+/* Login / Sign up links in header */
 .auth-links {
-    display: flex;
-    gap: 1.5rem;
-    align-items: center;
+  margin-top: 0.4rem;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
 }
 
-.btn-text {
-    color: var(--text-main);
-    text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 500;
-    transition: var(--transition);
+.auth-links a {
+  color: rgba(255,255,255,0.9);
+  text-decoration: none;
+  font-size: 0.88rem;
+  padding: 0.25rem 0.9rem;
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 2rem;
+  transition: all 0.2s;
 }
 
-.btn-text:hover {
-    color: var(--primary);
+/* Auth links glow on hover */
+.auth-links a:hover {
+  background: rgba(255,255,255,0.2);
+  color: var(--white);
 }
 
-.btn-primary {
-    background: var(--primary);
-    color: #0f172a;
-    padding: 0.6rem 1.5rem;
-    border-radius: 4px;
-    text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 600;
-    transition: var(--transition);
-}
-
-.btn-primary:hover {
-    background: var(--primary-light);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(245, 230, 211, 0.2);
-}
-
-/* Layout */
+/* ================================================
+   MAIN LAYOUT
+   Sidebar left + content right, side by side
+================================================ */
 .main-container {
-    display: flex;
-    flex: 1;
-    max-width: 1400px;
-    margin: 0 auto;
-    width: 100%;
+  display: flex;
+  flex: 1; /* Pushes footer to bottom */
 }
 
-/* Sidebar */
+/* ================================================
+   SIDEBAR
+   Blue background, category navigation links
+================================================ */
 .sidebar {
-    width: 280px;
-    background: var(--accent);
-    padding: 3rem 1.5rem;
-    border-right: 1px solid var(--glass-border);
+  width: 240px;
+  background: var(--blue);
+  border-right: 2px solid rgba(0,0,0,0.1);
+  flex-shrink: 0; /* Sidebar keeps its width, never shrinks */
 }
 
+/* Sidebar title */
 .sidebar h3 {
-    color: var(--primary);
-    font-size: 1.2rem;
-    margin-bottom: 2rem;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    border-bottom: 1px solid var(--primary);
-    padding-bottom: 0.5rem;
+  padding: 1.2rem 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--dark);
+  border-bottom: 2px solid rgba(0,0,0,0.15);
+  background: var(--blue-dark);
+  letter-spacing: 0.03em;
 }
 
 .sidebar ul {
-    list-style: none;
+  list-style: none;
 }
 
+/* Each nav item has a bottom border divider */
 .sidebar ul li {
-    margin-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
 }
 
+/* Nav link styling */
 .sidebar ul li a {
-    color: var(--text-muted);
-    text-decoration: none;
-    display: block;
-    padding: 0.8rem 1rem;
-    border-radius: 4px;
-    transition: var(--transition);
-    font-weight: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 1rem;
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
 }
 
-.sidebar ul li a:hover,
+/* Hover + active link highlight */
+.sidebar ul li a:hover {
+  background: rgba(0,0,0,0.1);
+  color: var(--dark);
+  padding-left: 1.5rem; /* Slight indent on hover */
+}
+
+/* Active page link has orange left border */
 .sidebar ul li a.active {
-    color: var(--primary);
-    background: rgba(212, 175, 55, 0.05);
-    padding-left: 1.5rem;
+  background: rgba(247,141,74,0.25);
+  border-left: 4px solid var(--orange);
+  color: var(--orange-dark);
+  font-weight: 700;
 }
 
-/* Content Area */
+/* ================================================
+   CONTENT AREA
+   Main right-side content where menu items appear
+================================================ */
 .content {
-    flex: 1;
-    padding: 4rem 5%;
+  flex: 1;
+  padding: 2.5rem 2rem;
+  background: #fafafa;
 }
 
+/* Page title: "BREAKFAST MENU", "LUNCH MENU" etc */
 .welcome-title {
-    font-size: 3.5rem;
-    margin-bottom: 1.5rem;
-    color: var(--text-main);
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--dark);
+  text-align: center;
+  margin-bottom: 2rem;
+  letter-spacing: 2px;
+  position: relative;
 }
 
-.welcome-subtitle {
-    font-size: 1.2rem;
-    color: var(--text-muted);
-    margin-bottom: 3rem;
-    max-width: 600px;
+/* Decorative orange underline below page title */
+.welcome-title::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--orange), transparent);
+  margin: 0.6rem auto 0;
+  border-radius: 4px;
 }
 
-.image-placeholder {
-    position: relative;
-    overflow: hidden;
-    border-radius: 8px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-}
-
+/* Welcome page restaurant image */
 .image-placeholder img {
-    width: 100%;
-    display: block;
-    transition: var(--transition);
-    filter: brightness(0.8);
+  width: 85%;
+  max-width: 700px;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  display: block;
+  margin: 0 auto;
+  border: 3px solid var(--orange-light);
 }
 
-.image-placeholder:hover img {
-    transform: scale(1.05);
-    filter: brightness(1);
-}
-
-/* Menu Grid */
+/* ================================================
+   MENU GRID
+   Responsive grid of dish cards
+================================================ */
 .menu-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 2.5rem;
-    margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.25rem;
+  justify-items: center;
 }
 
+/* ================================================
+   DISH CARD
+   Each food item card with image, name, price
+================================================ */
 .dish-card {
-    background: var(--bg-card);
-    border-radius: 12px;
-    overflow: hidden;
-    transition: var(--transition);
-    border: 1px solid var(--glass-border);
+  background: var(--white);
+  border-radius: 14px;
+  overflow: hidden; /* Image corners stay rounded */
+  box-shadow: var(--card-shadow);
+  border: 1.5px solid rgba(247,141,74,0.15);
+  transition: transform 0.25s, box-shadow 0.25s;
+  width: 100%;
+  max-width: 220px;
+  text-align: center;
 }
 
+/* Card lifts up on hover */
 .dish-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
-    border-color: var(--primary);
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(247, 141, 74, 0.2);
+  border-color: rgba(247,141,74,0.4);
 }
 
+/* Dish photo at top of card */
 .dish-card img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
+  width: 100%;
+  height: 160px;
+  object-fit: cover; /* Crop image to fit without stretching */
+  display: block;
+  transition: transform 0.3s;
 }
 
-.dish-card-info {
-    padding: 1.5rem;
+/* Image zooms slightly on hover */
+.dish-card:hover img {
+  transform: scale(1.05);
 }
 
+/* Dish name text */
 .dish-card h4 {
-    font-size: 1.4rem;
-    margin-bottom: 0.5rem;
-    color: var(--text-main);
+  padding: 0.6rem 0.75rem 0.2rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--dark);
 }
 
+/* Price text in orange */
 .dish-card p {
-    color: var(--primary);
-    font-weight: 600;
-    font-size: 1.1rem;
+  padding: 0 0.75rem 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--orange-dark);
 }
 
-/* Footer */
+/* ================================================
+   CATEGORY SECTION
+   Used in Lunch/Dinner to group Veg and Non-Veg
+================================================ */
+.menu-category-section {
+  margin-bottom: 3rem;
+}
+
+/* "🟢 Pure Veg" / "🔴 Non-Veg" label above each group */
+.category-heading {
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 0.6rem 1.2rem;
+  margin-bottom: 1.25rem;
+  border-radius: 6px;
+  display: inline-block;
+  letter-spacing: 0.03em;
+}
+
+/* Green label for veg items */
+.veg-label {
+  background: #e8f5e9;
+  color: var(--veg-green);
+  border-left: 5px solid var(--veg-green);
+}
+
+/* Red label for non-veg items */
+.nonveg-label {
+  background: #ffebee;
+  color: var(--nonveg-red);
+  border-left: 5px solid var(--nonveg-red);
+}
+
+/* ================================================
+   FOOTER
+   Orange background matching header
+================================================ */
 footer {
-    padding: 4rem 5% 2rem;
-    background: var(--bg-dark);
-    text-align: center;
-    border-top: 1px solid var(--glass-border);
+  background: linear-gradient(135deg, var(--orange-dark), var(--orange));
+  color: var(--white);
+  text-align: center;
+  padding: 1.2rem 2rem;
+  margin-top: auto; /* Always pushed to bottom */
 }
 
+/* Footer links row */
 .footer-links {
-    margin-bottom: 2rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
 }
 
 .footer-links a {
-    color: var(--text-muted);
-    text-decoration: none;
-    margin: 0 1.5rem;
-    transition: var(--transition);
+  color: rgba(255,255,255,0.9);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.2s;
 }
 
 .footer-links a:hover {
-    color: var(--primary);
+  color: var(--white);
+  text-decoration: underline;
 }
 
+/* Copyright text */
 footer p {
-    color: var(--text-muted);
-    font-size: 0.9rem;
+  font-size: 0.82rem;
+  opacity: 0.85;
 }
 
-/* Responsive */
-@media (max-width: 992px) {
-    .main-container {
-        flex-direction: column;
-    }
+/* ================================================
+   RESPONSIVE — MOBILE (max 768px)
+   Stack sidebar on top, full-width layout
+================================================ */
+@media (max-width: 768px) {
+  /* Stack layout vertically on mobile */
+  .main-container {
+    flex-direction: column;
+  }
 
-    .sidebar {
-        width: 100%;
-        padding: 2rem;
-    }
+  /* Sidebar becomes horizontal scrollable bar on mobile */
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 2px solid rgba(0,0,0,0.1);
+  }
 
-    .welcome-title {
-        font-size: 2.5rem;
-    }
+  /* Nav links go horizontal on mobile */
+  .sidebar ul {
+    display: flex;
+    overflow-x: auto; /* Scrollable if too many items */
+  }
+
+  .sidebar ul li {
+    border-bottom: none;
+    border-right: 1px solid rgba(0,0,0,0.1);
+    flex-shrink: 0;
+  }
+
+  .sidebar ul li a {
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  /* Smaller menu cards on mobile */
+  .dish-card {
+    max-width: 100%;
+  }
+
+  header h1 {
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+  }
+
+  .welcome-title {
+    font-size: 1.5rem;
+  }
 }

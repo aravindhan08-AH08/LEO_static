@@ -1,103 +1,324 @@
 <!DOCTYPE html>
-<html lang="ta">
+<html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>LEO Restaurant - Help & Support</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- Shared CSS — same orange+blue theme as all other pages -->
+    <link rel="stylesheet" href="../css/style.css" />
+
+    <!-- Extra styles only for Help & Support page -->
+    <style>
+        /* ---- PAGE SUBTITLE ----
+       Description text below the Help page title
+    */
+        .welcome-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ---- HELP CONTAINER ----
+       Wraps both FAQ section and support cards
+    */
+        .help-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* ---- SECTION HEADING ----
+       "Frequently Asked Questions" and "Still need help?" headings
+    */
+        .help-section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--orange-dark);
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(247, 141, 74, 0.2);
+        }
+
+        /* ---- FAQ SECTION ----
+       Wraps all FAQ accordion items
+    */
+        .faq-section {
+            margin-bottom: 3rem;
+        }
+
+        /* ---- FAQ ITEM ----
+       Pure CSS accordion using hidden checkbox trick.
+       No JavaScript needed at all!
+       How it works:
+       1. Each FAQ has a hidden <input type="checkbox">
+       2. The <label> is the clickable question row
+       3. When checkbox is checked, CSS shows the answer below
+    */
+
+        /* Hide the actual checkbox — we only need its :checked state */
+        .faq-toggle {
+            display: none;
+        }
+
+        /* Each FAQ item wrapper */
+        .faq-item {
+            background: var(--white);
+            border-radius: 12px;
+            margin-bottom: 0.9rem;
+            border: 1.5px solid rgba(247, 141, 74, 0.15);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        /* Label = the visible clickable question row */
+        .faq-question {
+            padding: 1rem 1.25rem;
+            font-weight: 600;
+            font-size: 0.97rem;
+            color: var(--dark);
+            cursor: pointer;
+            /* Hand cursor shows it's clickable */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+            user-select: none;
+            /* Prevents text highlight on click */
+        }
+
+        /* Question highlights on hover */
+        .faq-question:hover {
+            background: rgba(247, 141, 74, 0.06);
+        }
+
+        /* Down arrow on the right — pure CSS, no JS */
+        .faq-question::after {
+            content: '▾';
+            color: var(--orange);
+            font-size: 1rem;
+            transition: transform 0.3s;
+        }
+
+        /* When checkbox is checked: rotate arrow upward */
+        .faq-toggle:checked+.faq-question::after {
+            transform: rotate(180deg);
+        }
+
+        /* Answer — hidden by default (max-height: 0) */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 1.25rem;
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            background: rgba(247, 141, 74, 0.03);
+            transition: max-height 0.35s ease, padding 0.3s ease;
+        }
+
+        /* When checkbox is checked: expand answer smoothly */
+        .faq-toggle:checked~.faq-answer {
+            max-height: 200px;
+            padding: 0.9rem 1.25rem;
+        }
+
+        /* ---- SUPPORT CARDS ----
+       Two cards at bottom: "Contact Support" + "Call Hotline"
+    */
+        .support-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.25rem;
+            margin-top: 1.25rem;
+        }
+
+        /* Each support card */
+        .support-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            border: 1.5px solid rgba(247, 141, 74, 0.15);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        /* Card lifts on hover */
+        .support-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(247, 141, 74, 0.18);
+            border-color: rgba(247, 141, 74, 0.35);
+        }
+
+        /* Support card title */
+        .support-card h4 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.8rem;
+        }
+
+        /* Support card description text */
+        .support-card p {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        /* Orange action button inside support card */
+        .support-btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+            color: var(--white);
+            border-radius: 2rem;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .support-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(247, 141, 74, 0.35);
+        }
+
+        /* ---- MOBILE: stack support cards vertically ---- */
+        @media (max-width: 600px) {
+            .support-grid {
+                flex-direction: column;
+            }
+            
+            .support-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
 </head>
 
 <body>
+
+    <!-- =============================================
+       HEADER — same orange header as all pages
+  ============================================= -->
     <header>
-        <div class="header-content">
-            <h1 class="logo">LEO <span>RESTAURANT</span></h1>
-            <div class="auth-links">
-                <a href="#" class="btn-text">Login</a>
-                <a href="#" class="btn-primary">Sign up</a>
-            </div>
+        <h1>🍽️ LEO RESTAURANT</h1>
+        <div class="auth-links">
+            <a href="#">Login</a>
+            <a href="#">Sign Up</a>
         </div>
     </header>
 
     <div class="main-container">
+
+        <!-- Sidebar navigation -->
         <nav class="sidebar">
-            <h3>LEO Restaurant Category's</h3>
+            <h3>LEO Restaurant Categories</h3>
             <ul>
-                <li><a href="../index.html">Home</a></li>
-                <li><a href="breakfast.html">Breakfast</a></li>
-                <li><a href="lunch.html">Lunch</a></li>
-                <li><a href="dinner.html">Dinner</a></li>
-                <li><a href="juice.html">Juice</a></li>
-                <li><a href="snacks.html">Snacks</a></li>
+                <li><a href="../index.html">🏠 Home</a></li>
+                <li><a href="breakfast.html">🌅 Breakfast</a></li>
+                <li><a href="lunch.html">☀️ Lunch</a></li>
+                <li><a href="dinner.html">🌙 Dinner</a></li>
+                <li><a href="juice.html">🥤 Juice</a></li>
+                <li><a href="snacks.html">🍿 Snacks</a></li>
             </ul>
         </nav>
 
         <main class="content">
+
+            <!-- Page title + subtitle -->
             <h2 class="welcome-title">Help & Support</h2>
             <p class="welcome-subtitle">How can we assist you today? Browse our FAQs or contact our support team.</p>
 
             <div class="help-container">
-                <div class="faq-section">
-                    <h3
-                        style="margin-bottom: 2rem; color: var(--primary); border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem; display: inline-block;">
-                        Frequently Asked Questions</h3>
 
+                <!-- ---- FAQ SECTION ----
+             Pure CSS accordion — no JavaScript!
+             Each FAQ uses a hidden checkbox + label trick:
+             Checkbox checked = answer expands via CSS only
+        -->
+                <div class="faq-section">
+                    <h3 class="help-section-title">❓ Frequently Asked Questions</h3>
+
+                    <!-- FAQ 1 -->
                     <div class="faq-item">
-                        <div class="faq-question">How do I place an order?</div>
+                        <input type="checkbox" id="faq1" class="faq-toggle" />
+                        <label class="faq-question" for="faq1">How do I place an order?</label>
                         <div class="faq-answer">
                             You can place an order by selecting items from our Breakfast, Lunch, Dinner, Juice, or
                             Snacks menus and clicking the 'Order Now' button on each item.
                         </div>
                     </div>
 
+                    <!-- FAQ 2 -->
                     <div class="faq-item">
-                        <div class="faq-question">What are your delivery hours?</div>
+                        <input type="checkbox" id="faq2" class="faq-toggle" />
+                        <label class="faq-question" for="faq2">What are your delivery hours?</label>
                         <div class="faq-answer">
                             Our delivery service is available from 7:00 AM to 10:30 PM, seven days a week.
                         </div>
                     </div>
 
+                    <!-- FAQ 3 -->
                     <div class="faq-item">
-                        <div class="faq-question">Do you offer table reservations?</div>
+                        <input type="checkbox" id="faq3" class="faq-toggle" />
+                        <label class="faq-question" for="faq3">Do you offer table reservations?</label>
                         <div class="faq-answer">
-                            Yes, we recommend booking a table in advance through our 'Contact Us' page or by calling our
-                            restaurant directly at +91 94864 29127.
+                            Yes! We recommend booking a table in advance through our Contact Us page or by calling us
+                            directly at +91 94864 29127.
                         </div>
                     </div>
 
+                    <!-- FAQ 4 -->
                     <div class="faq-item">
-                        <div class="faq-question">What payment methods do you accept?</div>
+                        <input type="checkbox" id="faq4" class="faq-toggle" />
+                        <label class="faq-question" for="faq4">What payment methods do you accept?</label>
                         <div class="faq-answer">
                             We accept all major credit/debit cards, UPI payments (GPay, PhonePe), and cash on delivery
                             or at the restaurant.
                         </div>
                     </div>
+
+                    <!-- FAQ 5 -->
+                    <div class="faq-item">
+                        <input type="checkbox" id="faq5" class="faq-toggle" />
+                        <label class="faq-question" for="faq5">Can I cancel or modify my order?</label>
+                        <div class="faq-answer">
+                            Yes, you can cancel or modify your order within 5 minutes of placing it. Please call us at
+                            +91 94864 29127 for quick changes.
+                        </div>
+                    </div>
+
                 </div>
 
-                <h3
-                    style="margin-bottom: 2rem; color: var(--primary); border-bottom: 1px solid var(--glass-border); padding-bottom: 0.5rem; display: inline-block;">
-                    Still need help?</h3>
+                <!-- ---- SUPPORT CARDS SECTION ---- -->
+                <h3 class="help-section-title">💬 Still Need Help?</h3>
                 <div class="support-grid">
+
+                    <!-- Card 1: Message Us -->
                     <div class="support-card">
-                        <h4>Contact Support</h4>
-                        <p>Our team is available to help you with any issues.</p>
+                        <h4>📩 Contact Support</h4>
+                        <p>Our team is available to help you with any issues or questions.</p>
                         <a href="contact.html" class="support-btn">Message Us</a>
                     </div>
-                    <div class="support-card">
-                        <h4>Call Hotline</h4>
-                        <p>Available for urgent queries and order updates.</p>
-                        <a href="tel:+919486429127" class="support-btn">Call Now</a>
-                    </div>
+
                 </div>
             </div>
         </main>
     </div>
 
+    <!-- =============================================
+       FOOTER
+  ============================================= -->
     <footer>
         <div class="footer-links">
             <a href="contact.html">Contact Us</a>
@@ -105,6 +326,8 @@
         </div>
         <p>© LEO RESTAURANT 2025 | Follow us on Facebook | Instagram</p>
     </footer>
+
+
 </body>
 
 </html>

@@ -1,110 +1,105 @@
 <!DOCTYPE html>
-<html lang="ta">
-
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LEO Restaurant - Breakfast</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
-    rel="stylesheet">
+
+  <!-- Shared style.css used by all menu pages -->
   <link rel="stylesheet" href="../css/style.css" />
 </head>
-
 <body>
+
+  <!-- =============================================
+       HEADER
+  ============================================= -->
   <header>
-    <div class="header-content">
-      <h1 class="logo">LEO <span>RESTAURANT</span></h1>
-      <div class="auth-links">
-        <a href="#" class="btn-text">Login</a>
-        <a href="#" class="btn-primary">Sign up</a>
-      </div>
-    </div>
+    <h1>🍽️ LEO RESTAURANT</h1>
   </header>
 
   <div class="main-container">
+
+    <!-- Sidebar navigation — "Breakfast" is active (highlighted) -->
     <nav class="sidebar">
-      <h3>LEO Restaurant Category's</h3>
+      <h3>LEO Restaurant Categories</h3>
       <ul>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="./breakfast.html" class="active">Breakfast</a></li>
-        <li><a href="lunch.html">Lunch</a></li>
-        <li><a href="dinner.html">Dinner</a></li>
-        <li><a href="juice.html">Juice</a></li>
-        <li><a href="snacks.html">Snacks</a></li>
+        <li><a href="../index.html">🏠 Home</a></li>
+        <li><a href="breakfast.html" class="active">🌅 Breakfast</a></li>
+        <li><a href="lunch.html">☀️ Lunch</a></li>
+        <li><a href="dinner.html">🌙 Dinner</a></li>
+        <li><a href="juice.html">🥤 Juice</a></li>
+        <li><a href="snacks.html">🍿 Snacks</a></li>
       </ul>
     </nav>
 
+    <!-- Breakfast menu content -->
     <main class="content">
+
+      <!-- Page title -->
       <h2 class="welcome-title">BREAKFAST MENU</h2>
+
+      <!-- Grid of dish cards — each card has image, name, price -->
       <div class="menu-grid">
+
         <div class="dish-card">
           <img src="../assets/idly-images.jpg" alt="Idly" />
-          <div class="dish-card-info">
-            <h4>Idly</h4>
-            <p>₹10</p>
-          </div>
+          <h4>Idly</h4>
+          <p>₹10</p>
         </div>
+
         <div class="dish-card">
-          <img src="../assets/dosa-restaurants-in-chennai.jpg" alt="Dosa" />
-          <div class="dish-card-info">
-            <h4>Ghee Roast</h4>
-            <p>₹80</p>
-          </div>
+          <img src="../assets/dosa-restaurants-in-chennai.jpg" alt="Ghee Roast" />
+          <h4>Ghee Roast</h4>
+          <p>₹80</p>
         </div>
+
         <div class="dish-card">
           <img src="../assets/pongal.jpg" alt="Pongal" />
-          <div class="dish-card-info">
-            <h4>Pongal</h4>
-            <p>₹35</p>
-          </div>
+          <h4>Pongal</h4>
+          <p>₹35</p>
         </div>
+
         <div class="dish-card">
           <img src="../assets/IDI.jpg" alt="Idiyappam" />
-          <div class="dish-card-info">
-            <h4>Idiyappam</h4>
-            <p>₹40</p>
-          </div>
+          <h4>Idiyappam</h4>
+          <p>₹40</p>
         </div>
+
         <div class="dish-card">
-          <img src="../assets/vada.jpg" alt="Idly" />
-          <div class="dish-card-info">
-            <h4>Vadai</h4>
-            <p>₹10</p>
-          </div>
+          <img src="../assets/vada.jpg" alt="Vadai" />
+          <h4>Vadai</h4>
+          <p>₹10</p>
         </div>
+
         <div class="dish-card">
-          <img src="../assets/poori.jpg" alt="Idiyappam" />
-          <div class="dish-card-info">
-            <h4>Poori</h4>
-            <p>₹40</p>
-          </div>
+          <img src="../assets/poori.jpg" alt="Poori" />
+          <h4>Poori</h4>
+          <p>₹40</p>
         </div>
+
         <div class="dish-card">
-          <img src="../assets/rava-dosa.jpg" alt="Idiyappam" />
-          <div class="dish-card-info">
-            <h4>Rava Dosa</h4>
-            <p>₹60</p>
-          </div>
+          <img src="../assets/rava-dosa.jpg" alt="Rava Dosa" />
+          <h4>Rava Dosa</h4>
+          <p>₹60</p>
         </div>
+
         <div class="dish-card">
-          <img src="../assets/RavaKichadi.jpg" alt="Idiyappam" />
-          <div class="dish-card-info">
-            <h4>Rava Kitchadi</h4>
-            <p>₹35</p>
-          </div>
+          <img src="../assets/RavaKichadi.jpg" alt="Rava Kitchadi" />
+          <h4>Rava Kitchadi</h4>
+          <p>₹35</p>
         </div>
+
       </div>
     </main>
   </div>
 
   <footer>
     <div class="footer-links">
-      <a href="contact.html">Contact Us</a> <a href="help.html">Help & Support</a>
+      <a href="./contact.html">Contact Us</a>
+      <a href="./help.html">Help & Support</a>
     </div>
     <p>© LEO RESTAURANT 2025 | Follow us on Facebook | Instagram</p>
   </footer>
-</body>
 
+</body>
 </html>

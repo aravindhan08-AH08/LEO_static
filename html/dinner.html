@@ -1,123 +1,134 @@
 <!DOCTYPE html>
-<html lang="ta">
+<html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LEO Restaurant - Dinner Menu</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LEO Restaurant - Dinner</title>
+
+    <!-- Shared CSS for all menu pages -->
+    <link rel="stylesheet" href="../css/style.css" />
 </head>
 
 <body>
+
     <header>
-        <div class="header-content">
-            <h1 class="logo">LEO <span>RESTAURANT</span></h1>
-            <div class="auth-links">
-                <a href="#" class="btn-text">Login</a>
-                <a href="#" class="btn-primary">Sign up</a>
-            </div>
+        <h1>🍽️ LEO RESTAURANT</h1>
+        <div class="auth-links">
+            <a href="#">Login</a>
+            <a href="#">Sign Up</a>
         </div>
     </header>
 
     <div class="main-container">
+
+        <!-- Sidebar — "Dinner" is active -->
         <nav class="sidebar">
-            <h3>LEO Restaurant Category's</h3>
+            <h3>LEO Restaurant Categories</h3>
             <ul>
-                <li><a href="../index.html">Home</a></li>
-                <li><a href="breakfast.html">Breakfast</a></li>
-                <li><a href="lunch.html">Lunch</a></li>
-                <li><a href="dinner.html" class="active">Dinner</a></li>
-                <li><a href="juice.html">Juice</a></li>
-                <li><a href="snacks.html">Snacks</a></li>
+                <li><a href="../index.html">🏠 Home</a></li>
+                <li><a href="breakfast.html">🌅 Breakfast</a></li>
+                <li><a href="lunch.html">☀️ Lunch</a></li>
+                <li><a href="dinner.html" class="active">🌙 Dinner</a></li>
+                <li><a href="juice.html">🥤 Juice</a></li>
+                <li><a href="snacks.html">🍿 Snacks</a></li>
             </ul>
         </nav>
 
         <main class="content">
             <h2 class="welcome-title">DINNER MENU</h2>
 
+            <!-- Veg dinner items -->
             <div class="menu-category-section">
                 <h3 class="category-heading veg-label">🟢 Veg Specialties</h3>
                 <div class="menu-grid">
+
                     <div class="dish-card">
-                        <img src="../assets/idly-images.jpg" alt="Idly">
-                        <div class="dish-card-info">
-                            <h4>Idly (3 Nos)</h4>
-                            <p>₹45</p>
-                        </div>
+                        <img src="../assets/idly-images.jpg" alt="Idly" />
+                        <h4>Idly (3 Nos)</h4>
+                        <p>₹45</p>
                     </div>
+
                     <div class="dish-card">
-                        <img src="../assets/parotta.jpg" alt="Veg Parotta">
-                        <div class="dish-card-info">
-                            <h4>Veg Kurma Parotta</h4>
-                            <p>₹50</p>
-                        </div>
+                        <img src="../assets/parotta.jpg" alt="Veg Kurma Parotta" />
+                        <h4>Veg Kurma Parotta</h4>
+                        <p>₹50</p>
                     </div>
+
                     <div class="dish-card">
-                        <img src="../assets/kal-dosa.jpg" alt="Oothapam">
+                        <img src="../assets/kal-dosa.jpg" alt="Kal Dosa" />
                         <h4>Kal Dosa</h4>
-                        <p>Price: ₹30</p>
+                        <p>₹30</p>
                     </div>
+
                     <div class="dish-card">
-                        <img src="../assets/IDI.jpg" alt="Oothapam">
-                        <h4>Idiyappam (3 pics)</h4>
-                        <p>Price: ₹30</p>
+                        <img src="../assets/IDI.jpg" alt="Idiyappam" />
+                        <h4>Idiyappam (3 pcs)</h4>
+                        <p>₹30</p>
                     </div>
+
                     <div class="dish-card">
-                        <img src="../assets/dinner-chapati-img.jpg" alt="Oothapam">
-                        <h4>Chappathi (2 pics)</h4>
-                        <p>Price: ₹30</p>
+                        <img src="../assets/dinner-chapati-img.jpg" alt="Chappathi" />
+                        <h4>Chappathi (2 pcs)</h4>
+                        <p>₹30</p>
                     </div>
+
                     <div class="dish-card">
-                        <img src="../assets/dinner-meals.jpg" alt="Oothapam">
+                        <img src="../assets/dinner-meals.jpg" alt="Meals" />
                         <h4>Meals</h4>
-                        <p>Price: ₹100</p>
+                        <p>₹100</p>
                     </div>
+
                 </div>
             </div>
 
+            <!-- Non-veg dinner items -->
             <div class="menu-category-section">
                 <h3 class="category-heading nonveg-label">🔴 Non-Veg Special</h3>
                 <div class="menu-grid">
+
                     <div class="dish-card">
-                        <img src="../assets/kothu_parotta.jpg" alt="Kothu Parotta">
+                        <img src="../assets/kothu_parotta.jpg" alt="Chicken Kothu Parotta" />
                         <h4>Chicken Kothu Parotta</h4>
-                        <p>Price: ₹140</p>
+                        <p>₹140</p>
                     </div>
+
                     <div class="dish-card">
-                        <img src="../assets/mutta_dosa.jpg" alt="Egg Dosai">
+                        <img src="../assets/mutta_dosa.jpg" alt="Egg Dosai" />
                         <h4>Egg Dosai</h4>
-                        <p>Price: ₹65</p>
+                        <p>₹65</p>
                     </div>
+
                     <div class="dish-card">
-                        <img src="../assets/pepper-chicken.webp" alt="Pepper Chicken">
+                        <img src="../assets/pepper-chicken.webp" alt="Pepper Chicken" />
                         <h4>Pepper Chicken Semi-Gravy</h4>
-                        <p>Price: ₹160</p>
+                        <p>₹160</p>
                     </div>
+
                     <div class="dish-card">
-                        <img src="../assets/non-veg-meals.jpg" alt="Pepper Chicken">
-                        <h4>Non veg Meals</h4>
-                        <p>Price: ₹150</p>
+                        <img src="../assets/non-veg-meals.jpg" alt="Non Veg Meals" />
+                        <h4>Non-Veg Meals</h4>
+                        <p>₹150</p>
                     </div>
+
                     <div class="dish-card">
-                        <img src="../assets/chicken-hyderabadi-biryani-01.jpg" alt="Pepper Chicken">
-                        <h4>Chicken Briyani</h4>
-                        <p>Price: ₹140</p>
+                        <img src="../assets/chicken-hyderabadi-biryani-01.jpg" alt="Chicken Biryani" />
+                        <h4>Chicken Biryani</h4>
+                        <p>₹140</p>
                     </div>
+
                     <div class="dish-card">
-                        <img src="../assets/mutton-briyani.jpg" alt="Pepper Chicken">
-                        <h4>Mutton Briyani</h4>
-                        <p>Price: ₹240</p>
+                        <img src="../assets/mutton-briyani.jpg" alt="Mutton Biryani" />
+                        <h4>Mutton Biryani</h4>
+                        <p>₹240</p>
                     </div>
+
                     <div class="dish-card">
-                        <img src="../assets/MuttonSukka5.webp" alt="Pepper Chicken">
+                        <img src="../assets/MuttonSukka5.webp" alt="Mutton Chukka" />
                         <h4>Mutton Chukka</h4>
-                        <p>Price: ₹200</p>
+                        <p>₹200</p>
                     </div>
+
                 </div>
             </div>
         </main>
@@ -125,10 +136,12 @@
 
     <footer>
         <div class="footer-links">
-            <a href="contact.html">Contact Us</a> <a href="help.html">Help & Support</a>
+            <a href="./contact.html">Contact Us</a>
+            <a href="./help.html">Help & Support</a>
         </div>
         <p>© LEO RESTAURANT 2025 | Follow us on Facebook | Instagram</p>
     </footer>
+
 </body>
 
 </html>

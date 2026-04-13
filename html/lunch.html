@@ -1,135 +1,150 @@
 <!DOCTYPE html>
-<html lang="ta">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LEO Restaurant - Lunch Menu</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEO Restaurant - Lunch</title>
+
+  <!-- Shared CSS for all menu pages -->
+  <link rel="stylesheet" href="../css/style.css" />
 </head>
-
 <body>
-    <header>
-        <div class="header-content">
-            <h1 class="logo">LEO <span>RESTAURANT</span></h1>
-            <div class="auth-links">
-                <a href="#" class="btn-text">Login</a>
-                <a href="#" class="btn-primary">Sign up</a>
-            </div>
-        </div>
-    </header>
 
-    <div class="main-container">
-        <nav class="sidebar">
-            <h3>LEO Restaurant Category's</h3>
-            <ul>
-                <li><a href="../index.html">Home</a></li>
-                <li><a href="breakfast.html">Breakfast</a></li>
-                <li><a href="lunch.html" class="active">Lunch</a></li>
-                <li><a href="dinner.html">Dinner</a></li>
-                <li><a href="juice.html">Juice</a></li>
-                <li><a href="snacks.html">Snacks</a></li>
-            </ul>
-        </nav>
-
-        <main class="content">
-            <h2 class="welcome-title">LUNCH MENU</h2>
-
-            <div class="menu-category-section">
-                <h3 class="category-heading veg-label">🟢 Pure Veg</h3>
-                <div class="menu-grid">
-                    <div class="dish-card">
-                        <img src="../assets/veg-meals.jpg" alt="Veg Meals">
-                        <h4>Full Meals</h4>
-                        <p>Price: ₹100</p>
-                    </div>
-                    <div class="dish-card">
-                        <img src="../assets/sambar-rice.jpg" alt="Sambar Rice">
-                        <h4>Sambar Rice</h4>
-                        <p>Price: ₹40</p>
-                    </div>
-                    <div class="dish-card">
-                        <img src="../assets/veg-biryani-instant-pot.jpg" alt="Veg Biryani">
-                        <h4>Veg Biryani</h4>
-                        <p>Price: ₹40</p>
-                    </div>
-                    <div class="dish-card">
-                        <img src="../assets/Curd-rice.jpeg" alt="Veg Biryani">
-                        <h4>Curd Rice</h4>
-                        <p>Price: ₹40</p>
-                    </div>
-                    <div class="dish-card">
-                        <img src="../assets/parotta.jpg" alt="Veg Biryani">
-                        <h4>Parotta</h4>
-                        <p>Price: ₹20</p>
-                    </div>
-                    <div class="dish-card">
-                        <img src="../assets/lemon-rice-recipe.jpg" alt="Veg Biryani">
-                        <h4>Lemon Rice</h4>
-                        <p>Price: ₹40</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="menu-category-section">
-                <h3 class="category-heading nonveg-label">🔴 Non-Veg</h3>
-                <div class="menu-grid">
-                    <div class="dish-card">
-                        <img src="../assets/chicken-hyderabadi-biryani-01.jpg" alt="Chicken Biryani">
-                        <h4>Chicken Biryani</h4>
-                        <p>Price: ₹150</p>
-                    </div>
-                    <div class="dish-card">
-                        <img src="../assets/mutton-briyani.jpg" alt="Mutton Biryani">
-                        <h4>Mutton Biryani</h4>
-                        <p>Price: ₹250</p>
-                    </div>
-                    <div class="dish-card">
-                        <img src="../assets/non-veg-meals.jpg" alt="Fish Meals">
-                        <h4>Non veg Meals</h4>
-                        <p>Price: ₹150</p>
-                    </div>
-                    <div class="dish-card">
-                        <img src="../assets/fish-fry.jpg" alt="Fish Meals">
-                        <h4>Fish Fry</h4>
-                        <p>Price: ₹80</p>
-                    </div>
-                    <div class="dish-card">
-                        <img src="../assets/prawn-fry.jpg" alt="Fish Meals">
-                        <h4>Prawn Fry</h4>
-                        <p>Price: ₹100</p>
-                    </div>
-                    <div class="dish-card">
-                        <img src="../assets/Prawns-Masala-min.jpg" alt="Fish Meals">
-                        <h4>Prawn Masala</h4>
-                        <p>Price: ₹150</p>
-                    </div>
-                    <div class="dish-card">
-                        <img src="../assets/chicken65-free.jpg" alt="Fish Meals">
-                        <h4>Chicken 65</h4>
-                        <p>Price: ₹100</p>
-                    </div>
-                    <div class="dish-card">
-                        <img src="../assets/MuttonSukka5.webp" alt="Pepper Chicken">
-                        <h4>Mutton Chukka</h4>
-                        <p>Price: ₹200</p>
-                    </div>
-                </div>
-            </div>
-        </main>
+  <header>
+    <h1>🍽️ LEO RESTAURANT</h1>
+    <div class="auth-links">
+      <a href="#">Login</a>
+      <a href="#">Sign Up</a>
     </div>
+  </header>
 
-    <footer>
-        <div class="footer-links">
-            <a href="contact.html">Contact Us</a> <a href="help.html">Help & Support</a>
+  <div class="main-container">
+
+    <!-- Sidebar — "Lunch" is active -->
+    <nav class="sidebar">
+      <h3>LEO Restaurant Categories</h3>
+      <ul>
+        <li><a href="../index.html">🏠 Home</a></li>
+        <li><a href="breakfast.html">🌅 Breakfast</a></li>
+        <li><a href="lunch.html" class="active">☀️ Lunch</a></li>
+        <li><a href="dinner.html">🌙 Dinner</a></li>
+        <li><a href="juice.html">🥤 Juice</a></li>
+        <li><a href="snacks.html">🍿 Snacks</a></li>
+      </ul>
+    </nav>
+
+    <main class="content">
+      <h2 class="welcome-title">LUNCH MENU</h2>
+
+      <!-- Veg section -->
+      <div class="menu-category-section">
+        <h3 class="category-heading veg-label">🟢 Pure Veg</h3>
+        <div class="menu-grid">
+
+          <div class="dish-card">
+            <img src="../assets/veg-meals.jpg" alt="Full Meals" />
+            <h4>Full Meals</h4>
+            <p>₹100</p>
+          </div>
+
+          <div class="dish-card">
+            <img src="../assets/sambar-rice.jpg" alt="Sambar Rice" />
+            <h4>Sambar Rice</h4>
+            <p>₹40</p>
+          </div>
+
+          <div class="dish-card">
+            <img src="../assets/veg-biryani-instant-pot.jpg" alt="Veg Biryani" />
+            <h4>Veg Biryani</h4>
+            <p>₹40</p>
+          </div>
+
+          <div class="dish-card">
+            <img src="../assets/Curd-rice.jpeg" alt="Curd Rice" />
+            <h4>Curd Rice</h4>
+            <p>₹40</p>
+          </div>
+
+          <div class="dish-card">
+            <img src="../assets/parotta.jpg" alt="Parotta" />
+            <h4>Parotta</h4>
+            <p>₹20</p>
+          </div>
+
+          <div class="dish-card">
+            <img src="../assets/lemon-rice-recipe.jpg" alt="Lemon Rice" />
+            <h4>Lemon Rice</h4>
+            <p>₹40</p>
+          </div>
+
         </div>
-        <p>© LEO RESTAURANT 2025 | Follow us on Facebook | Instagram</p>
-    </footer>
-</body>
+      </div>
 
+      <!-- Non-Veg section -->
+      <div class="menu-category-section">
+        <h3 class="category-heading nonveg-label">🔴 Non-Veg</h3>
+        <div class="menu-grid">
+
+          <div class="dish-card">
+            <img src="../assets/chicken-hyderabadi-biryani-01.jpg" alt="Chicken Biryani" />
+            <h4>Chicken Biryani</h4>
+            <p>₹150</p>
+          </div>
+
+          <div class="dish-card">
+            <img src="../assets/mutton-briyani.jpg" alt="Mutton Biryani" />
+            <h4>Mutton Biryani</h4>
+            <p>₹250</p>
+          </div>
+
+          <div class="dish-card">
+            <img src="../assets/non-veg-meals.jpg" alt="Non Veg Meals" />
+            <h4>Non-Veg Meals</h4>
+            <p>₹150</p>
+          </div>
+
+          <div class="dish-card">
+            <img src="../assets/fish-fry.jpg" alt="Fish Fry" />
+            <h4>Fish Fry</h4>
+            <p>₹80</p>
+          </div>
+
+          <div class="dish-card">
+            <img src="../assets/prawn-fry.jpg" alt="Prawn Fry" />
+            <h4>Prawn Fry</h4>
+            <p>₹100</p>
+          </div>
+
+          <div class="dish-card">
+            <img src="../assets/Prawns-Masala-min.jpg" alt="Prawn Masala" />
+            <h4>Prawn Masala</h4>
+            <p>₹150</p>
+          </div>
+
+          <div class="dish-card">
+            <img src="../assets/chicken65-free.jpg" alt="Chicken 65" />
+            <h4>Chicken 65</h4>
+            <p>₹100</p>
+          </div>
+
+          <div class="dish-card">
+            <img src="../assets/MuttonSukka5.webp" alt="Mutton Chukka" />
+            <h4>Mutton Chukka</h4>
+            <p>₹200</p>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="./contact.html">Contact Us</a>
+      <a href="./help.html">Help & Support</a>
+    </div>
+    <p>© LEO RESTAURANT 2025 | Follow us on Facebook | Instagram</p>
+  </footer>
+
+</body>
 </html>
